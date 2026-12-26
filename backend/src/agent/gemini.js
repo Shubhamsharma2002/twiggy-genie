@@ -7,7 +7,8 @@ export const retryDelayMs = (e) => {
   const m = /retry in ([\d.]+)\s*s/i.exec(msg) || /retryDelay\\?"\s*:\s*\\?"(\d+(?:\.\d+)?)s/i.exec(msg);
   return m ? Math.min(Math.ceil(parseFloat(m[1]) * 1000) + 500, 65000) : null;
 };
-const retryable = (e) => [429, 500, 502, 503, 504].includes(Number(e?.status ?? e?.code)) || /overloaded|unavailable|rate|quota|RESOURCE_EXHAUSTED/i.test(String(e?.message));
+export const dailyQuotaExhausted = (e) => /PerDay|per day/i.test(String(e?.message ?? ''));
+const retryable = (e) => !dailyQuotaExhausted(e) && ([429, 500, 502, 503, 504].includes(Number(e?.status ?? e?.code)) || /overloaded|unavailable|rate|quota|RESOURCE_EXHAUSTED/i.test(String(e?.message)));
 
 // Neutral history -> Gemini contents. Model turns are replayed from `raw` so thought signatures survive.
 export function toContents(history) {
@@ -72,7 +73,7 @@ export class GeminiLlm {
       } catch (e) {
         // Retry only if nothing was streamed to the user yet (otherwise the reply would duplicate).
         if (!retryable(e) || emitted || attempt >= this.maxRetries) throw e;
-        await sleep(retryDelayMs(e) ?? Math.min(1000 * 2 ** attempt, 15000) + Math.random() * 300);
+        await sleep(retryDelayMs(e) ?? Math.min(2000 * 2 ** attempt, 30000) + Math.random() * 300);
       }
     }
   }
