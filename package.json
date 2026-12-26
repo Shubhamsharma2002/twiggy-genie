@@ -1,0 +1,11 @@
+{
+  "name": "twiggy-genie",
+  "private": true,
+  "scripts": {
+    "build": "npm --prefix frontend install && npm --prefix frontend run build && npm --prefix backend install",
+    "start": "npm --prefix backend start",
+    "seed": "npm --prefix backend run seed",
+    "test": "npm --prefix backend test",
+    "eval": "npm --prefix backend run eval --"
+  }
+}
