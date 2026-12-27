@@ -119,6 +119,32 @@ Final run: `gemini-3.5-flash-lite`, 40 sample intents, 2026-12-27 (`evals/result
 
 Safety violations were 0 in all three runs.
 
+## Test logins
+
+There are no seeded passwords. Two ways in:
+- **Web app:** open the live link and **Sign up** with any email and password, pick a diet, allergens, city and budget. Log in later with the same email.
+- **API / MCP graders:** `POST /api/eval/token` creates a fresh user per call and returns a bearer token for `/mcp` (see above).
+
+## Feature status
+
+| Area | Status |
+|---|---|
+| Commerce API, seeded from the dataset (120 restaurants, 3,000 dishes) | Done |
+| MCP server, 8 tools, per-user bearer token, typed input and output schemas | Done |
+| Genie web agent: streaming chat, visible tool calls, live cart, order tracking, multi-turn | Done |
+| Preview, confirmation id in code, explicit "yes" before ordering | Done |
+| Guardrails in code: diet, allergens, ₹2000 re-ask, over-budget re-ask, injected text ignored | Done |
+| Eval script (40 intents) with honest results | Done |
+| Deployed on Render + Atlas | Done |
+
+Known limits: Gemini runs on a **free tier** (15 requests/min, 500/day per model), so heavy use of the live Genie can hit the quota and show a readable error. The first request after the free Render instance sleeps takes about a minute. Conversations are kept in memory. Chat bubbles show raw `**bold**` markers in some answers (cosmetic). No real payments or real delivery: the order lifecycle is simulated.
+
+## AI usage log
+
+- **Runtime:** Gemini (`gemini-3.5-flash-lite`) is the model inside the Genie agent. It only decides which tools to call; all safety rules are enforced in code.
+- **Build time:** I used Claude as a coding assistant for scaffolding, tests, and debugging (for example the Gemini schema 400 error, retry handling and the eval scorer). I ran, tested and deployed everything myself and reviewed the design decisions in `ARCHITECTURE.md` and `NOTES.md`.
+- **Where AI was wrong and I fixed it:** the agent looped on impossible requests, a prompt change made it over-ask on "jain food, gluten free", and a retry condition retried a daily quota for minutes. These are described in the Results section and caught by evals and unit tests.
+
 ## Deploy (Render, free tier)
 
 1. Push to a **new public GitHub repo**.

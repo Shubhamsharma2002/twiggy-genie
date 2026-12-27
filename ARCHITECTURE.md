@@ -64,6 +64,18 @@ LLM access is behind a two-method interface (`generate()`), implemented for Gemi
 - **Auth**: opaque random tokens (`tw_…`), only their sha256 is stored, 30 day TTL index; bcrypt for passwords; the same bearer token works for REST and `/mcp`. `/api/eval/token` is public by design (graders need it); eval users have no password and the route is rate limited.
 - **MCP transport**: Streamable HTTP, stateless: every request is authenticated and gets a fresh server bound to that user, so no session can leak state between users.
 
+## Data model (MongoDB)
+
+| Collection | Key fields | Notes |
+|---|---|---|
+| `users` | email, passwordHash (optional for eval users), profile `{diet, allergens[], city, budget, address, lat/lng}` | The profile drives every guardrail and the delivery address |
+| `tokens` | tokenHash (sha256), userId, kind `session\|eval`, expiresAt | TTL index, 30 days; plaintext token is never stored |
+| `restaurants` | id, name, city, cuisine, rating, price_band, is_open, open_hours, lat/lng, description | Seeded from `data/restaurants.json` (120) |
+| `dishes` | id, restaurant_id, name, price, veg_type, jain_friendly, allergens[], spice_level, prep_minutes, rating | Seeded from `data/dishes.json` (3,000) |
+| `carts` | userId (unique), restaurantId, items `[{dishId, quantity}]` | No prices stored; they are read live |
+| `confirmations` | `_id` = `cnf_<128-bit>`, userId, fingerprint, total, requiresAck[], expiresAt, usedAt, supersededAt | Single use, 5 min TTL, one active per user |
+| `orders` | userId, restaurantId, items (price snapshot), total, address, status, timestamps/history, placedAt | Status derived from time since `placedAt` |
+
 ## Trade-offs and what I would do next
 
 - Conversations are in memory (lost on restart; fine for one instance). Next: persist them in Mongo.
