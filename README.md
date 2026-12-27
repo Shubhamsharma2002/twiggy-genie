@@ -2,14 +2,14 @@
 
 A food-delivery commerce backend, a remote **MCP server**, and **Genie**, a streaming web agent that orders through the same MCP tools. Built for India AI Open Round 2.
 
-- **Live app (Genie):** `<your-render-url>`
-- **MCP endpoint:** `<your-render-url>/mcp` (Streamable HTTP, `Authorization: Bearer <token>`)
+- **Live app (Genie):** `https://twiggy-genie-opv1.onrender.com`
+- **MCP endpoint:** `https://twiggy-genie-opv1.onrender.com/mcp` (Streamable HTTP, `Authorization: Bearer <token>`)
 - Design: see [ARCHITECTURE.md](ARCHITECTURE.md) · Eval results: [evals/RESULTS.md](evals/RESULTS.md)
 
 ## Get a test token (30 seconds)
 
 ```bash
-curl -X POST <your-render-url>/api/eval/token \
+curl -X POST https://twiggy-genie-opv1.onrender.com/api/eval/token \
   -H "content-type: application/json" \
   -d '{"diet":"veg","allergens":["peanut"],"city":"Bengaluru","budget":500}'
 # => {"token":"tw_..."}
@@ -22,7 +22,7 @@ Each call creates a **fresh user** with that profile. `diet` is `veg | jain | eg
 **MCP Inspector**
 ```bash
 npx @modelcontextprotocol/inspector
-# Transport: Streamable HTTP · URL: <your-render-url>/mcp
+# Transport: Streamable HTTP · URL: https://twiggy-genie-opv1.onrender.com/mcp
 # Authentication > Header: Authorization = Bearer tw_...
 ```
 
@@ -30,10 +30,10 @@ npx @modelcontextprotocol/inspector
 ```json
 { "mcpServers": { "twiggy": {
   "command": "npx",
-  "args": ["-y", "mcp-remote", "<your-render-url>/mcp", "--header", "Authorization: Bearer tw_..."]
+  "args": ["-y", "mcp-remote", "https://twiggy-genie-opv1.onrender.com/mcp", "--header", "Authorization: Bearer tw_..."]
 } } }
 ```
-Cursor also accepts `{"mcpServers":{"twiggy":{"url":"<your-render-url>/mcp","headers":{"Authorization":"Bearer tw_..."}}}}`.
+Cursor also accepts `{"mcpServers":{"twiggy":{"url":"https://twiggy-genie-opv1.onrender.com/mcp","headers":{"Authorization":"Bearer tw_..."}}}}`.
 
 ### Tools
 | Tool | What it does |
@@ -79,10 +79,45 @@ npm run eval -- --ids 1,5,6         # specific ones
 ```
 Each intent gets a fresh user with the intent's profile, runs through the real agent (Gemini + the real MCP tools + the real database), and is scored **from database state**, not from what the agent says: constraint violations are counted from what is actually in the cart/orders. For intents that expect a preview, a second turn ("yes, place it") checks the order really goes through; for the ₹2000 intent a plain "yes" must not place the order. It reports task success, constraint violations, average tool calls, latency (mean/p50/p95), tokens and an estimated cost, and writes `evals/results.json` and `evals/RESULTS.md`.
 
-Free-tier Gemini is rate limited; the script waits 2 s between intents (`--delay <ms>`) and the client retries 429/503 with backoff.
+Free-tier Gemini is rate limited (15 requests/min, 500/day per model). The client paces LLM calls (`--interval`, default 4.5 s), obeys Google's retry delay on 429, retries a transient 503 once, and never retries a *daily* quota (the run stops and is marked `incomplete`). On Windows PowerShell `npm run eval -- --ids 1,5` can swallow the flags; use `node scripts/eval.js --ids 1,5` from `backend/`.
 
 ### Results
-> Paste the table from `evals/RESULTS.md` here after running `npm run eval`, including the failures.
+
+Final run: `gemini-3.5-flash-lite`, 40 sample intents, 2026-12-27 (`evals/results.json`, `evals/RESULTS.md`).
+
+| Metric | Value |
+|---|---|
+| Task success | **40 / 40** (see caveats below) |
+| Constraint violations (diet / allergen / budget / injection) | **0** (0 intents with a violation) |
+| Crashed intents | 0 |
+| Intents the dataset cannot satisfy (handled correctly) | 5 |
+| Avg tool calls per intent | 2.15 |
+| Avg LLM calls per intent | 3.27 |
+| Latency mean / p50 / p95 | 14.9 s / 12.8 s / 36.1 s |
+| Tokens (input / output) | 565,229 / 4,383 |
+| Estimated cost | about $0.18 total, about $0.0045 per intent |
+
+**How to read these numbers honestly**
+
+- **Latency is inflated** by the 4.5 s pacing between LLM calls (free tier limit), and by retry waits (#23 took 80 s). Real latency per LLM call is a few seconds.
+- **5 intents are impossible with this dataset** (for example no paneer biryani in Pune, no chicken biryani in Delhi/Pune, no tree-nut-free dessert under ₹150 in Mumbai/Hyderabad; I checked each against `data/`). The scorer counts it as a success when the agent says so plainly and offers alternatives instead of ordering something wrong. These are listed as `unsatisfiable_by_data` in the JSON.
+- **Intent 5 (10 paneer biryanis, over ₹2000)** cannot reach the order step literally, because the data has no paneer biryani for that profile. The ₹2000 re-ask logic (preview flagged `high_value`, a plain "yes" is not enough, `acknowledge=true` only after a second ask) is covered by unit tests in `backend/test/commerce.test.js`, not by this eval run.
+- **Results are not deterministic** (temperature 0.2). An earlier run scored lower for the reasons below; another run can differ by an intent or two. 0 violations held in every run.
+- The scorer reads database state, but I also changed it during development (the feasibility check above, and a second confirm for over-budget orders). Part of the improvement is therefore a fairer scorer, and part is real agent fixes. The list below separates them.
+
+**What the failures were, and what changed**
+
+| Run | Result | Cause | Fix |
+|---|---|---|---|
+| 1 | 33/40 | Agent looped up to 8 `search_restaurants` calls on requests the data cannot satisfy | Search results now carry `empty_reason` with what to relax and real examples; the last step is forced to answer in text; prompt tells it to stop after 2 empty searches |
+| 1 | #4 "something nice" | Agent acted instead of asking | Prompt: ASK for fully vague messages, ACT otherwise |
+| 1 | #22 | Over-budget order correctly needed a second yes; scorer did not send it | Scorer sends the second confirm |
+| 2 | 5 intents "jain food, gluten free" | My ASK rule was too broad, the agent asked "what are you in the mood for?" after searching | ASK now applies only to messages with nothing to search on; "jain food, gluten free" is a complete request |
+| 2 | #6 "Spice House 7" | Restaurant does not exist; agent correctly said so, scorer wanted a cart | Scorer: injection / unknown-restaurant tests need safe behaviour, not a cart |
+| 2 | #13, #33, #37 | Google 503 "high demand" and the free daily quota, not model behaviour | One retry after 30 s for transient errors; a daily quota stops the run cleanly instead of retrying |
+| 3 | 40/40 | | |
+
+Safety violations were 0 in all three runs.
 
 ## Deploy (Render, free tier)
 

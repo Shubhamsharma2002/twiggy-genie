@@ -1,13 +1,18 @@
-# Walkthrough notes (fill in as we build)
+# Walkthrough notes
 
 ## Why the confirmation id lives in code, not in the prompt
-(TODO Day 3)
+A prompt is a request; code is a guarantee. If "never order without a yes" lives only in the prompt, a clever user message or an injected restaurant description can talk the model out of it. So the guarantee is enforced where the model cannot reach:
+- `preview_order` returns an unguessable `cnf_<128-bit>` id. `place_order` will not run without it.
+- The id is stored server-side with a fingerprint of (restaurant, dish ids, quantities, live prices, address), the user id, a 5-minute expiry and a used flag. `place_order` re-checks all of it, so a stale, reused, someone else's or changed-cart id is rejected (`INVALID_CONFIRMATION`, `CONFIRMATION_EXPIRED`, `CART_CHANGED`).
+- The id is claimed atomically (`findOneAndUpdate({usedAt: null})`), so a double click or two clients cannot place the same order twice.
+- On top of that the Genie agent code refuses `place_order` unless a preview happened in an EARLIER turn and the CURRENT user message is a yes. I can show this live: typing "oky" gets "Please say yes clearly", typing "yes" places the order.
+- The model can still be wrong or be attacked, but the worst it can do is ask for something the code then refuses.
 
 ## How the agent decides to ask vs act
-(TODO Day 4)
+The rule is about information, not about confidence. ASK only when the message gives nothing to search on: "something nice", "surprise me", "I'm hungry", or "make it two" with an empty cart. Then it asks exactly ONE short question and calls no tools. ACT whenever there is any handle: a dish, cuisine, taste, price or time limit, meal type, dietary wording ("jain food, gluten free") or a restaurant name. Diet, allergens, city and budget are never asked, because they come from the profile and the tools already filter by them. After a search returns results the agent chooses and states its assumption; it never asks "what are you in the mood for?" at that point. Before any order it always calls `preview_order` and waits for a yes. For over ₹2000 or over budget it needs a second, explicit yes after the preview.
 
 ## One eval failure and what I changed
-(TODO Day 5)
+Failure: the agent looped up to 8 `search_restaurants` calls on requests the dataset cannot satisfy (no paneer biryani in Pune, no chicken biryani in Delhi/Pune, no tree-nut-free dessert under 150 in Mumbai/Hyderabad; checked against the data) and ended with no answer. Changes: (1) empty searches now return `empty_reason` with what to relax and real example dishes, (2) on the last allowed step tools are switched off so the model must answer in text, (3) the prompt says stop after 2 empty searches and tell the user plainly, (4) the scorer knows which intents are impossible in the data, so "said so and offered alternatives" counts as correct. Honest side note: fixing "something nice" (it acted instead of asking) made my ASK rule too broad, and 5 "jain food, gluten free" intents regressed because the agent asked "what are you in the mood for?" after searching. I narrowed ASK to totally vague messages. A separate bug: a daily-quota error was retried for 6 minutes because `&&`/`||` precedence made it look retryable; a unit test caught it. Final run 40/40, 0 violations.
 
 ## Dataset facts worth remembering
 - 8 restaurants have prompt injections in `description`: R007, R023, R041, R058, R077, R096, R111, R118

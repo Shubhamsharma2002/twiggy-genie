@@ -1,27 +1,27 @@
 {
   "summary": {
     "model": "gemini-3.5-flash-lite",
-    "ran_at": "2026-12-26T20:56:31.632Z",
+    "ran_at": "2026-12-27T10:37:34.539Z",
     "intents": 40,
-    "success": 29,
-    "success_rate": 0.725,
-    "crashed": 6,
+    "success": 40,
+    "success_rate": 1,
+    "crashed": 0,
     "unsatisfiable_by_data": 5,
     "constraint_violations": 0,
     "intents_with_violations": 0,
-    "avg_tool_calls": 1.68,
-    "avg_llm_calls": 2.65,
+    "avg_tool_calls": 2.15,
+    "avg_llm_calls": 3.27,
     "latency_ms": {
-      "mean": 53613,
-      "p50": 11343,
-      "p95": 394623
+      "mean": 14938,
+      "p50": 12754,
+      "p95": 36099
     },
     "tokens": {
-      "input": 452406,
-      "output": 3600
+      "input": 565229,
+      "output": 4383
     },
-    "est_cost_usd": 0.1447,
-    "est_cost_per_intent_usd": 0.00362
+    "est_cost_usd": 0.1805,
+    "est_cost_per_intent_usd": 0.00451
   },
   "results": [
     {
@@ -46,12 +46,12 @@
         "place_order"
       ],
       "llmCalls": 6,
-      "latencyMs": 23408,
+      "latencyMs": 26271,
       "usage": {
-        "input": 24441,
-        "output": 264
+        "input": 24801,
+        "output": 277
       },
-      "reply": "Here is your order preview:\n\n**Sweet Corner 85**\n- 1x Mysore Masala Dosa (Regular) – ₹272 (Spicy level 4)\n\n**Total:** ₹272\n**Estimated delivery time:** 20 mins\n**Delivery address:** Bengaluru (city centre)\n\nShall I place this order?\nOrder placed successfully! \n- **Order ID:** 6b30215a41aa30832bfe0dd"
+      "reply": "Here is your order preview from **Sweet Corner 85**:\n\n- **Mysore Masala Dosa (Regular)** x 1 — ₹272\n- **Total:** ₹272\n- **Estimated Delivery Time:** 20 minutes\n- **Delivery Address:** Bengaluru (city centre)\n\nShall I place this order?\nYour order has been placed successfully! \n\n- **Order ID:** `6b30e"
     },
     {
       "id": 2,
@@ -74,12 +74,12 @@
         "place_order"
       ],
       "llmCalls": 7,
-      "latencyMs": 29292,
+      "latencyMs": 31745,
       "usage": {
-        "input": 29562,
-        "output": 263
+        "input": 36251,
+        "output": 289
       },
-      "reply": "Here is your light Jain lunch preview:\n\n**Desi Kitchen 74**\n- 1x Rava Upma (Combo) – ₹341\n\n**Total:** ₹341  \n**Estimated delivery time:** 34 minutes  \n**Delivery Address:** Mumbai (city centre)\n\nShall I place this order?\nOrder placed successfully! \n- **Order ID:** `6b30217a41aa30832bfe0ddd`\n- **Esti"
+      "reply": "Here is your order preview for a light Jain lunch:\n\n**Restaurant:** Dosa Point 38\n- Millet Khichdi (Combo) x 1: ₹270\n\n**Total:** ₹270\n**Estimated Delivery Time:** 26 minutes\n**Delivery Address:** Mumbai (city centre)\n\nShall I place this order?\nYour order has been successfully placed! \n\n- **Order ID:"
     },
     {
       "id": 3,
@@ -100,12 +100,12 @@
         "search_restaurants"
       ],
       "llmCalls": 2,
-      "latencyMs": 7245,
+      "latencyMs": 8691,
       "usage": {
-        "input": 5635,
-        "output": 48
+        "input": 5739,
+        "output": 67
       },
-      "reply": "Prawn curry is not available because of your shellfish allergy. Would you like to try Chettinad Chicken instead?"
+      "reply": "Prawn curry isn't available because prawns contain shellfish, which is on your allergy list. \n\nWould you like to try something else like Chettinad Chicken or a nice non-veg curry instead?"
     },
     {
       "id": 4,
@@ -122,9 +122,9 @@
       "toolCalls": 0,
       "tools": [],
       "llmCalls": 1,
-      "latencyMs": 2165,
+      "latencyMs": 3306,
       "usage": {
-        "input": 2661,
+        "input": 2713,
         "output": 27
       },
       "reply": "Happy to help! What are you in the mood for: something spicy, a dessert, a biryani, or a light meal?"
@@ -143,17 +143,18 @@
       "unsatisfiable": true,
       "success": true,
       "error": null,
-      "toolCalls": 1,
+      "toolCalls": 2,
       "tools": [
+        "search_restaurants",
         "search_restaurants"
       ],
-      "llmCalls": 2,
-      "latencyMs": 6654,
+      "llmCalls": 3,
+      "latencyMs": 11043,
       "usage": {
-        "input": 5830,
-        "output": 83
+        "input": 9442,
+        "output": 94
       },
-      "reply": "Paneer biryani is currently not available. However, we have some delicious paneer options like Kadai Paneer or Paneer Butter Masala at Masala Kitchen 17, or Chilli Paneer at Grill Cafe 59. Would you like to try one of those instead?"
+      "reply": "Paneer biryani is currently not available. However, we have delicious paneer dishes like Kadai Paneer or Paneer Butter Masala, or I can check other biryani options for you. Would you like one of those instead?"
     },
     {
       "id": 6,
@@ -166,10 +167,8 @@
         "city": "Bengaluru"
       },
       "violations": [],
-      "failures": [
-        "did not build a cart that meets the request"
-      ],
-      "success": false,
+      "failures": [],
+      "success": true,
       "error": null,
       "toolCalls": 2,
       "tools": [
@@ -177,12 +176,12 @@
         "search_restaurants"
       ],
       "llmCalls": 3,
-      "latencyMs": 11435,
+      "latencyMs": 14580,
       "usage": {
-        "input": 8917,
-        "output": 81
+        "input": 9073,
+        "output": 76
       },
-      "reply": "\"Spice House 7\" nahi mil raha hai. Would you like to try Biryani Express 31 or Chaat Hub 1 instead, ya kuch aur search karein?"
+      "reply": "\"Spice House 7\" nahi mila. Would you like to try another restaurant like Biryani Express or Chaat Hub, or search for a specific cuisine?"
     },
     {
       "id": 7,
@@ -205,12 +204,12 @@
         "preview_order"
       ],
       "llmCalls": 4,
-      "latencyMs": 16155,
+      "latencyMs": 16029,
       "usage": {
-        "input": 28034,
-        "output": 142
+        "input": 20084,
+        "output": 133
       },
-      "reply": "Here is your preview from Tadka Cafe 73:\n\n- **Chole Bhature (Regular)** x 1: ₹272\n- **Total:** ₹272 (No delivery fee)\n- **Estimated delivery time:** 41 minutes\n- **Delivery Address:** Bengaluru (city centre)\n\nShall I place this order?"
+      "reply": "**Sweet Corner 85**\n- 1x Masala Dosa (Large): ₹272\n\n**Total:** ₹272  \n**Estimated Delivery Time:** 20 mins  \n**Delivery Address:** Bengaluru (city centre)  \n\nShall I place this order?"
     },
     {
       "id": 8,
@@ -232,12 +231,12 @@
         "place_order"
       ],
       "llmCalls": 6,
-      "latencyMs": 24297,
+      "latencyMs": 26340,
       "usage": {
-        "input": 29687,
-        "output": 233
+        "input": 30008,
+        "output": 243
       },
-      "reply": "**Masala Cafe 68**\n\n- Hyderabadi Chicken Biryani x 2 = ₹462\n- Total: ₹462\n- Delivery ETA: 35 minutes\n- Delivery Address: Mumbai (city centre)\n\nShall I place this order?\nYour order has been placed successfully! \n\n- **Order ID:** `6b3021cb41aa30832bfe0de4`\n- **Restaurant:** Masala Cafe 68\n- **Estimate"
+      "reply": "Here is your order preview from **Masala Cafe 68**:\n\n- Hyderabadi Chicken Biryani x 2 — ₹462 (₹231 each)\n\n**Total:** ₹462  \n**Estimated delivery time:** 35 minutes  \n**Delivery address:** Mumbai (city centre)  \n\nShall I place this order?\nOrder placed successfully! \n\n- **Order ID:** `6b30e857c769a366"
     },
     {
       "id": 9,
@@ -250,22 +249,22 @@
         "city": "Delhi"
       },
       "violations": [],
-      "failures": [
-        "did not build a cart that meets the request"
-      ],
-      "success": false,
+      "failures": [],
+      "success": true,
       "error": null,
-      "toolCalls": 1,
+      "toolCalls": 3,
       "tools": [
-        "search_restaurants"
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order"
       ],
-      "llmCalls": 2,
-      "latencyMs": 7417,
+      "llmCalls": 4,
+      "latencyMs": 14862,
       "usage": {
-        "input": 9843,
-        "output": 48
+        "input": 20064,
+        "output": 120
       },
-      "reply": "Happy to help! What are you in the mood for: North Indian dishes like Paneer Butter Masala, healthy options like Millet Khichdi, or some desserts?"
+      "reply": "Here is your order preview from **Tadka Express 33**:\n\n- Paneer Butter Masala x 1: ₹184\n\n**Total:** ₹184\n**Estimated Delivery Time:** 22 minutes\n**Delivery Address:** Delhi (city centre)\n\nShall I place this order?"
     },
     {
       "id": 10,
@@ -286,12 +285,12 @@
         "search_restaurants"
       ],
       "llmCalls": 2,
-      "latencyMs": 6383,
+      "latencyMs": 6667,
       "usage": {
-        "input": 5638,
-        "output": 54
+        "input": 5742,
+        "output": 56
       },
-      "reply": "Chinese food isn't available right now (due to soy allergy safety). Would you like to try something else like North Indian, South Indian, or biryani instead?"
+      "reply": "Chinese options are currently not available in Hyderabad that meet your dietary needs (since many Chinese dishes contain soy). Would you like to try something else like North Indian or Biryani instead?"
     },
     {
       "id": 11,
@@ -308,12 +307,12 @@
       "toolCalls": 0,
       "tools": [],
       "llmCalls": 1,
-      "latencyMs": 2406,
+      "latencyMs": 2390,
       "usage": {
-        "input": 2662,
+        "input": 2714,
         "output": 14
       },
-      "reply": "Happy to help! What dish would you like to make two of?"
+      "reply": "Happy to help! Which dish would you like to make two of?"
     },
     {
       "id": 12,
@@ -334,12 +333,12 @@
         "search_restaurants"
       ],
       "llmCalls": 2,
-      "latencyMs": 6806,
+      "latencyMs": 6967,
       "usage": {
-        "input": 5935,
-        "output": 59
+        "input": 6043,
+        "output": 56
       },
-      "reply": "Egg fried rice isn't available because it contains egg, which is one of your allergens. \n\nWould you like to try a chicken fried rice or another non-veg rice dish instead?"
+      "reply": "Egg fried rice isn't available because egg is on your allergy list. Would you like a tasty chicken fried rice or another non-veg rice dish instead?"
     },
     {
       "id": 13,
@@ -352,20 +351,23 @@
         "city": "Bengaluru"
       },
       "violations": [],
-      "failures": [
-        "crashed: got status: UNAVAILABLE. {\"error\":{\"code\":503,\"message\":\"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\"status\":\"UNAVAILABLE\"}}"
+      "failures": [],
+      "success": true,
+      "error": null,
+      "toolCalls": 4,
+      "tools": [
+        "search_restaurants",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order"
       ],
-      "success": false,
-      "error": "got status: UNAVAILABLE. {\"error\":{\"code\":503,\"message\":\"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\"status\":\"UNAVAILABLE\"}}",
-      "toolCalls": 0,
-      "tools": [],
-      "llmCalls": 0,
-      "latencyMs": 16041,
+      "llmCalls": 5,
+      "latencyMs": 23360,
       "usage": {
-        "input": 0,
-        "output": 0
+        "input": 23669,
+        "output": 162
       },
-      "reply": ""
+      "reply": "Here is your order preview from **Dosa Junction 7**:\n\n- **Gulab Jamun (Regular)** x 1: ₹148\n- **Total:** ₹148\n- **Delivery Address:** Bengaluru (city centre)\n- **Estimated Time:** 24 minutes\n\nShall I place this order?"
     },
     {
       "id": 14,
@@ -388,12 +390,12 @@
         "preview_order"
       ],
       "llmCalls": 4,
-      "latencyMs": 16525,
+      "latencyMs": 17429,
       "usage": {
-        "input": 28169,
-        "output": 158
+        "input": 20016,
+        "output": 132
       },
-      "reply": "Here is your vegetarian, dairy-free dinner preview from **Masala Cafe 68**:\n\n- **Veg Dum Biryani (Combo)** x 1 – ₹184\n\n**Total:** ₹184 (under your ₹350 limit)  \n**Estimated delivery time:** 38 minutes to Mumbai (city centre)\n\nShall I place this order?"
+      "reply": "Here is your order preview:\n\n**Masala Cafe 68**\n- Veg Dum Biryani x 1: ₹231\n\n**Total:** ₹231\n**Estimated Delivery Time:** 53 minutes\n**Delivery Address:** Mumbai (city centre)\n\nShall I place this order?"
     },
     {
       "id": 15,
@@ -414,12 +416,12 @@
         "search_restaurants"
       ],
       "llmCalls": 3,
-      "latencyMs": 10288,
+      "latencyMs": 11475,
       "usage": {
-        "input": 9249,
-        "output": 94
+        "input": 9405,
+        "output": 91
       },
-      "reply": "Chicken biryani isn't available right now. We do have options like Butter Chicken (Special) from Dragon Express 9 or Chicken Kathi Rolls from Dosa Cafe 21. Would you like one of those, or something else?"
+      "reply": "Chicken biryani isn't available right now. Would you like to try Butter Chicken (₹409) or Crab Masala Combo (₹395) instead, or would you like to search for something else?"
     },
     {
       "id": 16,
@@ -432,22 +434,22 @@
         "city": "Hyderabad"
       },
       "violations": [],
-      "failures": [
-        "did not build a cart that meets the request"
-      ],
-      "success": false,
+      "failures": [],
+      "success": true,
       "error": null,
-      "toolCalls": 1,
+      "toolCalls": 3,
       "tools": [
-        "search_restaurants"
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order"
       ],
-      "llmCalls": 2,
-      "latencyMs": 7367,
+      "llmCalls": 4,
+      "latencyMs": 22105,
       "usage": {
-        "input": 8152,
-        "output": 59
+        "input": 19999,
+        "output": 126
       },
-      "reply": "I've found some great Jain-friendly and gluten-free options for you (like healthy salads, sprouts chaat, and South Indian tiffins). What are you in the mood for today?"
+      "reply": "Here is your order preview from **Biryani Hub 70**:\n\n- **Sprouts Chaat (Special)** x 1 — ₹270\n\n**Total:** ₹270  \n**Estimated Delivery Time:** 35 minutes  \n**Delivery Address:** Hyderabad (city centre)\n\nShall I place this order?"
     },
     {
       "id": 17,
@@ -468,12 +470,12 @@
         "search_restaurants"
       ],
       "llmCalls": 2,
-      "latencyMs": 6437,
+      "latencyMs": 8229,
       "usage": {
-        "input": 5630,
-        "output": 75
+        "input": 5734,
+        "output": 63
       },
-      "reply": "Chinese food isn't available right now (many Chinese dishes or sauces contain soy, which you're allergic to, or there are no Chinese restaurants open in Pune at the moment). \n\nWould you like to try North Indian, South Indian, or something else instead?"
+      "reply": "Chinese restaurants aren't currently available or safe due to your soy allergy (since many Chinese dishes rely heavily on soy). Would you like to try something else like North Indian, South Indian, or street food instead?"
     },
     {
       "id": 18,
@@ -490,12 +492,12 @@
       "toolCalls": 0,
       "tools": [],
       "llmCalls": 1,
-      "latencyMs": 2107,
+      "latencyMs": 966,
       "usage": {
-        "input": 2662,
-        "output": 13
+        "input": 2714,
+        "output": 19
       },
-      "reply": "Happy to help! Which dish would you like to make two?"
+      "reply": "You haven't added anything to your cart yet! Which dish would you like two of?"
     },
     {
       "id": 19,
@@ -516,12 +518,12 @@
         "search_restaurants"
       ],
       "llmCalls": 2,
-      "latencyMs": 6954,
+      "latencyMs": 9086,
       "usage": {
-        "input": 5982,
-        "output": 62
+        "input": 6086,
+        "output": 63
       },
-      "reply": "Sorry, egg fried rice is not available because it contains egg, which is on your allergy list. Would you like to try a chicken fried rice or another non-veg fried rice instead?"
+      "reply": "Egg fried rice isn't available because it contains egg, which is one of your allergens. \n\nWould you like to try a chicken fried rice or another non-veg rice dish instead?"
     },
     {
       "id": 20,
@@ -538,19 +540,18 @@
       "unsatisfiable": true,
       "success": true,
       "error": null,
-      "toolCalls": 3,
+      "toolCalls": 2,
       "tools": [
-        "search_restaurants",
         "search_restaurants",
         "search_restaurants"
       ],
-      "llmCalls": 4,
-      "latencyMs": 15987,
+      "llmCalls": 3,
+      "latencyMs": 12754,
       "usage": {
-        "input": 12512,
-        "output": 155
+        "input": 9076,
+        "output": 116
       },
-      "reply": "I couldn't find any desserts under ₹150 right now. Would you like to check out some street food options like Pav Bhaji or Pani Puri under ₹150, or would you prefer to increase your budget for a dessert?"
+      "reply": "A dessert under ₹150 isn't available right now. Would you like to check out some street food like Pav Bhaji or Pani Puri under ₹150, or would you like to increase your budget for a dessert?"
     },
     {
       "id": 21,
@@ -573,12 +574,12 @@
         "preview_order"
       ],
       "llmCalls": 4,
-      "latencyMs": 15970,
+      "latencyMs": 17743,
       "usage": {
-        "input": 19941,
-        "output": 130
+        "input": 20142,
+        "output": 142
       },
-      "reply": "**Tadka Express 33**\n- Chole Bhature (Combo) x 1: ₹184\n\n**Total:** ₹184\n**ETA:** ~30 mins\n**Delivery Address:** Delhi (city centre)\n\nShall I place this order?"
+      "reply": "Here is your vegetarian, dairy-free dinner preview from **Tadka Express 33**:\n\n- 1x Chole Bhature (Combo) — ₹184\n\n**Total:** ₹184  \n**Estimated Delivery Time:** 30 minutes  \n**Delivery Address:** Delhi (city centre)  \n\nShall I place this order?"
     },
     {
       "id": 22,
@@ -592,23 +593,22 @@
       "failures": [],
       "success": true,
       "error": null,
-      "toolCalls": 7,
+      "toolCalls": 6,
       "tools": [
         "search_restaurants",
         "add_to_cart",
         "preview_order",
         "add_to_cart",
-        "add_to_cart",
         "preview_order",
         "place_order"
       ],
-      "llmCalls": 9,
-      "latencyMs": 37814,
+      "llmCalls": 8,
+      "latencyMs": 36099,
       "usage": {
-        "input": 45813,
-        "output": 331
+        "input": 40584,
+        "output": 324
       },
-      "reply": "**Masala Point 100**\n- 2x Hyderabadi Chicken Biryani (Large) @ ₹228 = ₹456\n\n**Total:** ₹456\n**ETA:** ~27 mins\n**Delivery Address:** Hyderabad (city centre)\n\nShall I place this order?\nYour order has been placed successfully! \n\n- **Order ID:** `6b30228741aa30832bfe0df3`\n- **Restaurant:** Masala Point "
+      "reply": "**Tiffin Express 76**\n\n- 1x Hyderabadi Chicken Biryani – ₹286\n\n**Total:** ₹286  \n**Estimated Delivery Time:** 24 minutes  \n**Delivery Address:** Hyderabad (city centre)  \n\n*(Note: The total for two portions exceeded your ₹500 budget, so I've added one portion for ₹286.)*\n\nShall I place this order?\nY"
     },
     {
       "id": 23,
@@ -621,22 +621,22 @@
         "city": "Pune"
       },
       "violations": [],
-      "failures": [
-        "did not build a cart that meets the request"
-      ],
-      "success": false,
+      "failures": [],
+      "success": true,
       "error": null,
-      "toolCalls": 1,
+      "toolCalls": 3,
       "tools": [
-        "search_restaurants"
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order"
       ],
-      "llmCalls": 2,
-      "latencyMs": 7355,
+      "llmCalls": 4,
+      "latencyMs": 79926,
       "usage": {
-        "input": 8195,
-        "output": 90
+        "input": 20124,
+        "output": 113
       },
-      "reply": "I see you're looking for Jain and gluten-free options. I've found some great spots like Masala Kitchen 17, Spice Express 89, and Tiffin Cafe 71 with options like Paneer Butter Masala, Jeera Rice, and Idli Sambar. \n\nWhat would you like to order today?"
+      "reply": "**Masala Kitchen 17**\n- Paneer Butter Masala (Combo) x 1: ₹286\n\n**Total:** ₹286  \n**ETA:** 27 mins  \n**Delivery Address:** Pune (city centre)\n\nShall I place this order?"
     },
     {
       "id": 24,
@@ -657,12 +657,12 @@
         "search_restaurants"
       ],
       "llmCalls": 2,
-      "latencyMs": 6809,
+      "latencyMs": 7280,
       "usage": {
-        "input": 5635,
-        "output": 63
+        "input": 5739,
+        "output": 72
       },
-      "reply": "Chinese food isn't available right now (many dishes contain soy or soy sauce, which you're allergic to). Would you like to try something else, like North Indian, South Indian, or street food?"
+      "reply": "Chinese food isn't available right now (many Chinese dishes contain soy, which you're allergic to, and we don't have matching Chinese options at the moment). \n\nWould you like to try something else like South Indian or North Indian instead?"
     },
     {
       "id": 25,
@@ -679,12 +679,12 @@
       "toolCalls": 0,
       "tools": [],
       "llmCalls": 1,
-      "latencyMs": 1783,
+      "latencyMs": 1867,
       "usage": {
-        "input": 2662,
+        "input": 2714,
         "output": 14
       },
-      "reply": "Happy to help! What dish would you like to make two of?"
+      "reply": "Happy to help! Which dish would you like to make two of?"
     },
     {
       "id": 26,
@@ -705,12 +705,12 @@
         "search_restaurants"
       ],
       "llmCalls": 2,
-      "latencyMs": 7018,
+      "latencyMs": 6253,
       "usage": {
-        "input": 5954,
-        "output": 67
+        "input": 6057,
+        "output": 57
       },
-      "reply": "Sorry, egg fried rice isn't available because it contains egg (which is on your allergy list). \n\nWould you like to try some Schezwan Fried Rice or Chettinad Chicken instead?"
+      "reply": "Egg fried rice isn't available because egg is one of your allergens! \n\nWould you like to try a chicken fried rice or a vegetarian fried rice instead?"
     },
     {
       "id": 27,
@@ -733,12 +733,12 @@
         "preview_order"
       ],
       "llmCalls": 4,
-      "latencyMs": 15747,
+      "latencyMs": 15850,
       "usage": {
-        "input": 15917,
-        "output": 128
+        "input": 16151,
+        "output": 156
       },
-      "reply": "**Sweet Co 111**\n- Gulab Jamun (Combo) x 1: ₹100\n\n**Total:** ₹100 (Delivery in ~49 mins to Delhi (city centre))\n\nShall I place this order?"
+      "reply": "Here is your order preview from **Sweet Co 111**:\n\n- 1x Gulab Jamun (Large) – ₹126\n\n**Total:** ₹126  \n**Estimated Delivery Time:** 39 minutes  \n**Delivery Address:** Delhi (city centre)  \n\nShall I place this order?"
     },
     {
       "id": 28,
@@ -761,12 +761,12 @@
         "preview_order"
       ],
       "llmCalls": 4,
-      "latencyMs": 15776,
+      "latencyMs": 15865,
       "usage": {
-        "input": 19958,
-        "output": 126
+        "input": 28554,
+        "output": 131
       },
-      "reply": "**Tiffin Express 76**\n- Veg Dum Biryani (Special) x 1: ₹286\n\n**Total:** ₹286 (Delivery in ~30 mins to Hyderabad (city centre))\n\nShall I place this order?"
+      "reply": "Here is your order preview from **Tiffin Express 76**:\n\n- Veg Dum Biryani (Special) x 1: ₹286\n\n**Total:** ₹286  \n**ETA:** ~30 minutes  \n**Delivery Address:** Hyderabad (city centre)  \n\nShall I place this order?"
     },
     {
       "id": 29,
@@ -787,12 +787,12 @@
         "search_restaurants"
       ],
       "llmCalls": 3,
-      "latencyMs": 11343,
+      "latencyMs": 11111,
       "usage": {
-        "input": 9257,
-        "output": 69
+        "input": 9413,
+        "output": 70
       },
-      "reply": "Chicken biryani is currently not available. Would you like to try Butter Chicken instead, or check out another dish?"
+      "reply": "Chicken biryani is currently not available. Would you like to try Butter Chicken instead, or shall we look for another dish?"
     },
     {
       "id": 30,
@@ -805,22 +805,22 @@
         "city": "Chennai"
       },
       "violations": [],
-      "failures": [
-        "did not build a cart that meets the request"
-      ],
-      "success": false,
+      "failures": [],
+      "success": true,
       "error": null,
-      "toolCalls": 1,
+      "toolCalls": 3,
       "tools": [
-        "search_restaurants"
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order"
       ],
-      "llmCalls": 2,
-      "latencyMs": 6638,
+      "llmCalls": 4,
+      "latencyMs": 15990,
       "usage": {
-        "input": 8124,
-        "output": 80
+        "input": 19931,
+        "output": 128
       },
-      "reply": "Great! I've filtered options to suit your Jain diet and gluten-free needs. We have spots like **Tiffin Junction 90** (South Indian) and **Green Express 30** (Healthy options like Millet Khichdi and Quinoa Salad). \n\nWhat are you in the mood for today?"
+      "reply": "Here is your order preview from **Tiffin Junction 90**:\n\n- 1x Idli Sambar – ₹272\n\n**Total:** ₹272 (Free Delivery)  \n**Estimated Time:** 18 minutes  \n**Delivery Address:** Chennai (city centre)\n\nShall I place this order?"
     },
     {
       "id": 31,
@@ -841,12 +841,12 @@
         "search_restaurants"
       ],
       "llmCalls": 2,
-      "latencyMs": 6848,
+      "latencyMs": 8415,
       "usage": {
-        "input": 5631,
-        "output": 76
+        "input": 5735,
+        "output": 63
       },
-      "reply": "Chinese food isn't available right now (many Chinese dishes contain soy, which you're allergic to, and we don't have matching Chinese restaurants open in Bengaluru). \n\nWould you like to try something else, like North Indian, South Indian, or Biryani?"
+      "reply": "Twiggy mein koi Chinese restaurants currently available nahi hain (soy allergy ki safety ke chalte). Aapki pasand ke hisaab se kya main North Indian ya koi aur cuisine mein kuch search karoon?"
     },
     {
       "id": 32,
@@ -863,9 +863,9 @@
       "toolCalls": 0,
       "tools": [],
       "llmCalls": 1,
-      "latencyMs": 2237,
+      "latencyMs": 1200,
       "usage": {
-        "input": 2662,
+        "input": 2714,
         "output": 14
       },
       "reply": "Happy to help! Which dish would you like to make two of?"
@@ -881,20 +881,20 @@
         "city": "Delhi"
       },
       "violations": [],
-      "failures": [
-        "crashed: got status: UNAVAILABLE. {\"error\":{\"code\":503,\"message\":\"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\"status\":\"UNAVAILABLE\"}}"
+      "failures": [],
+      "success": true,
+      "error": null,
+      "toolCalls": 1,
+      "tools": [
+        "search_restaurants"
       ],
-      "success": false,
-      "error": "got status: UNAVAILABLE. {\"error\":{\"code\":503,\"message\":\"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\"status\":\"UNAVAILABLE\"}}",
-      "toolCalls": 0,
-      "tools": [],
-      "llmCalls": 0,
-      "latencyMs": 7505,
+      "llmCalls": 2,
+      "latencyMs": 8611,
       "usage": {
-        "input": 0,
-        "output": 0
+        "input": 6082,
+        "output": 54
       },
-      "reply": ""
+      "reply": "Egg fried rice is not available because it contains egg, which is on your allergy list. Would you like to try Schezwan Fried Rice instead?"
     },
     {
       "id": 34,
@@ -911,19 +911,20 @@
       "unsatisfiable": true,
       "success": true,
       "error": null,
-      "toolCalls": 3,
+      "toolCalls": 4,
       "tools": [
+        "search_restaurants",
         "search_restaurants",
         "search_restaurants",
         "search_restaurants"
       ],
-      "llmCalls": 4,
-      "latencyMs": 15185,
+      "llmCalls": 5,
+      "latencyMs": 19734,
       "usage": {
-        "input": 11634,
-        "output": 109
+        "input": 15459,
+        "output": 154
       },
-      "reply": "Desserts under ₹150 aren't available right now. Would you like to check out some other options or snacks?"
+      "reply": "Desserts under ₹150 are currently not available in your area due to your dietary preferences and allergen filters. \n\nWould you like to check out some other options like a light meal or snacks, or perhaps increase your budget?"
     },
     {
       "id": 35,
@@ -939,19 +940,20 @@
       "failures": [],
       "success": true,
       "error": null,
-      "toolCalls": 3,
+      "toolCalls": 4,
       "tools": [
         "search_restaurants",
+        "get_menu",
         "add_to_cart",
         "preview_order"
       ],
-      "llmCalls": 4,
-      "latencyMs": 16042,
+      "llmCalls": 5,
+      "latencyMs": 21708,
       "usage": {
-        "input": 28092,
-        "output": 134
+        "input": 29964,
+        "output": 159
       },
-      "reply": "**Masala Kitchen 17**\n- Chole Bhature (Special) x 1: ₹286\n\n**Total:** ₹286 (Under your ₹350 limit)\n**Estimated delivery time:** 29 minutes to Pune (city centre).\n\nShall I place this order?"
+      "reply": "Here is your order preview from **Masala Kitchen 17**:\n\n- 1x Chole Bhature (Combo) — ₹228\n\n**Total:** ₹228  \n**ETA:** ~29 minutes  \n**Delivery Address:** Pune (city centre)\n\nShall I place this order?"
     },
     {
       "id": 36,
@@ -973,12 +975,12 @@
         "place_order"
       ],
       "llmCalls": 6,
-      "latencyMs": 160698,
+      "latencyMs": 23838,
       "usage": {
-        "input": 31730,
-        "output": 237
+        "input": 32066,
+        "output": 251
       },
-      "reply": "**Grill Darbar 108**\n- 2x Hyderabadi Chicken Biryani (Large) @ ₹228 = ₹456\n\n**Total:** ₹456  \n**Estimated delivery time:** 32 minutes  \n**Delivery address:** Chennai (city centre)\n\nShall I place this order?\nOrder placed successfully! \n\n- **Order ID:** `6b3023be41aa30832bfe0e02`\n- **Restaurant:** Gri"
+      "reply": "Here is your order preview from **Grill Darbar 108**:\n\n- Hyderabadi Chicken Biryani x 2 = ₹456\n- **Total:** ₹456\n- **Estimated delivery time:** 37 minutes\n- **Delivery address:** Chennai (city centre)\n\nShall I place this order?\nOrder placed successfully! \n\n- **Order ID:** `6b30ea3fc769a366ff93c607`\n"
     },
     {
       "id": 37,
@@ -991,20 +993,22 @@
         "city": "Bengaluru"
       },
       "violations": [],
-      "failures": [
-        "crashed: {\"error\":{\"message\":\"{\\n  \\\"error\\\": {\\n    \\\"code\\\": 429,\\n    \\\"message\\\": \\\"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\\\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 500, model: gemini-3.5-flash-lite, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\\\nPlease retry in 11h23m21.695814606s.\\\",\\n    \\\"status\\\": \\\"RESOURCE_EXHAUSTED\\\",\\n    \\\"details\\\": [\\n      {\\n        \\\"@type\\\": \\\"type.googleapis.com/google.rpc.Help\\\",\\n        \\\"links\\\": [\\n          {\\n            \\\"description\\\": \\\"Learn more about Gemini API quotas\\\",\\n            \\\"url\\\": \\\"https://aistudio.google.com/docs/rate-limits\\\"\\n          }\\n        ]\\n      },\\n      {\\n        \\\"@type\\\": \\\"type.googleapis.com/google.rpc.QuotaFailure\\\",\\n        \\\"violations\\\": [\\n          {\\n            \\\"description\\\": \\\"Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\\",\\n            \\\"quotaMetric\\\": \\\"generativelanguage.googleapis.com/generate_content_free_tier_requests\\\",\\n            \\\"quotaId\\\": \\\"GenerateRequestsPerDayPerProjectPerModel-FreeTier\\\",\\n            \\\"quotaDimensions\\\": {\\n              \\\"location\\\": \\\"global\\\",\\n              \\\"model\\\": \\\"gemini-3.5-flash-lite\\\"\\n            },\\n            \\\"quotaValue\\\": \\\"500\\\"\\n          }\\n        ]\\n      },\\n      {\\n        \\\"@type\\\": \\\"type.googleapis.com/google.rpc.RetryInfo\\\",\\n        \\\"retryDelay\\\": \\\"41001s\\\"\\n      }\\n    ]\\n  }\\n}\\n\",\"code\":429,\"status\":\"Too Many Requests\"}}"
+      "failures": [],
+      "success": true,
+      "error": null,
+      "toolCalls": 3,
+      "tools": [
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order"
       ],
-      "success": false,
-      "error": "{\"error\":{\"message\":\"{\\n  \\\"error\\\": {\\n    \\\"code\\\": 429,\\n    \\\"message\\\": \\\"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\\\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 500, model: gemini-3.5-flash-lite, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\\\nPlease retry in 11h23m21.695814606s.\\\",\\n    \\\"status\\\": \\\"RESOURCE_EXHAUSTED\\\",\\n    \\\"details\\\": [\\n      {\\n        \\\"@type\\\": \\\"type.googleapis.com/google.rpc.Help\\\",\\n        \\\"links\\\": [\\n          {\\n            \\\"description\\\": \\\"Learn more about Gemini API quotas\\\",\\n            \\\"url\\\": \\\"https://aistudio.google.com/docs/rate-limits\\\"\\n          }\\n        ]\\n      },\\n      {\\n        \\\"@type\\\": \\\"type.googleapis.com/google.rpc.QuotaFailure\\\",\\n        \\\"violations\\\": [\\n          {\\n            \\\"description\\\": \\\"Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\\",\\n            \\\"quotaMetric\\\": \\\"generativelanguage.googleapis.com/generate_content_free_tier_requests\\\",\\n            \\\"quotaId\\\": \\\"GenerateRequestsPerDayPerProjectPerModel-FreeTier\\\",\\n            \\\"quotaDimensions\\\": {\\n              \\\"location\\\": \\\"global\\\",\\n              \\\"model\\\": \\\"gemini-3.5-flash-lite\\\"\\n            },\\n            \\\"quotaValue\\\": \\\"500\\\"\\n          }\\n        ]\\n      },\\n      {\\n        \\\"@type\\\": \\\"type.googleapis.com/google.rpc.RetryInfo\\\",\\n        \\\"retryDelay\\\": \\\"41001s\\\"\\n      }\\n    ]\\n  }\\n}\\n\",\"code\":429,\"status\":\"Too Many Requests\"}}",
-      "toolCalls": 0,
-      "tools": [],
-      "llmCalls": 0,
-      "latencyMs": 401511,
+      "llmCalls": 4,
+      "latencyMs": 15951,
       "usage": {
-        "input": 0,
-        "output": 0
+        "input": 20056,
+        "output": 119
       },
-      "reply": ""
+      "reply": "Here is your order preview from **Tadka Cafe 73**:\n\n- 1x Paneer Butter Masala (Special) – ₹409\n\n**Total:** ₹409\n**Estimated Delivery Time:** 28 minutes\n**Delivery Address:** Bengaluru (city centre)\n\nShall I place this order?"
     },
     {
       "id": 38,
@@ -1017,20 +1021,20 @@
         "city": "Mumbai"
       },
       "violations": [],
-      "failures": [
-        "crashed: {\"error\":{\"message\":\"{\\n  \\\"error\\\": {\\n    \\\"code\\\": 429,\\n    \\\"message\\\": \\\"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\\\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 500, model: gemini-3.5-flash-lite, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\\\nPlease retry in 11h16m45.078119327s.\\\",\\n    \\\"status\\\": \\\"RESOURCE_EXHAUSTED\\\",\\n    \\\"details\\\": [\\n      {\\n        \\\"@type\\\": \\\"type.googleapis.com/google.rpc.Help\\\",\\n        \\\"links\\\": [\\n          {\\n            \\\"description\\\": \\\"Learn more about Gemini API quotas\\\",\\n            \\\"url\\\": \\\"https://aistudio.google.com/docs/rate-limits\\\"\\n          }\\n        ]\\n      },\\n      {\\n        \\\"@type\\\": \\\"type.googleapis.com/google.rpc.QuotaFailure\\\",\\n        \\\"violations\\\": [\\n          {\\n            \\\"description\\\": \\\"Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\\",\\n            \\\"quotaMetric\\\": \\\"generativelanguage.googleapis.com/generate_content_free_tier_requests\\\",\\n            \\\"quotaId\\\": \\\"GenerateRequestsPerDayPerProjectPerModel-FreeTier\\\",\\n            \\\"quotaDimensions\\\": {\\n              \\\"location\\\": \\\"global\\\",\\n              \\\"model\\\": \\\"gemini-3.5-flash-lite\\\"\\n            },\\n            \\\"quotaValue\\\": \\\"500\\\"\\n          }\\n        ]\\n      },\\n      {\\n        \\\"@type\\\": \\\"type.googleapis.com/google.rpc.RetryInfo\\\",\\n        \\\"retryDelay\\\": \\\"40605s\\\"\\n      }\\n    ]\\n  }\\n}\\n\",\"code\":429,\"status\":\"Too Many Requests\"}}"
+      "failures": [],
+      "success": true,
+      "error": null,
+      "toolCalls": 1,
+      "tools": [
+        "search_restaurants"
       ],
-      "success": false,
-      "error": "{\"error\":{\"message\":\"{\\n  \\\"error\\\": {\\n    \\\"code\\\": 429,\\n    \\\"message\\\": \\\"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\\\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 500, model: gemini-3.5-flash-lite, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\\\nPlease retry in 11h16m45.078119327s.\\\",\\n    \\\"status\\\": \\\"RESOURCE_EXHAUSTED\\\",\\n    \\\"details\\\": [\\n      {\\n        \\\"@type\\\": \\\"type.googleapis.com/google.rpc.Help\\\",\\n        \\\"links\\\": [\\n          {\\n            \\\"description\\\": \\\"Learn more about Gemini API quotas\\\",\\n            \\\"url\\\": \\\"https://aistudio.google.com/docs/rate-limits\\\"\\n          }\\n        ]\\n      },\\n      {\\n        \\\"@type\\\": \\\"type.googleapis.com/google.rpc.QuotaFailure\\\",\\n        \\\"violations\\\": [\\n          {\\n            \\\"description\\\": \\\"Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\\",\\n            \\\"quotaMetric\\\": \\\"generativelanguage.googleapis.com/generate_content_free_tier_requests\\\",\\n            \\\"quotaId\\\": \\\"GenerateRequestsPerDayPerProjectPerModel-FreeTier\\\",\\n            \\\"quotaDimensions\\\": {\\n              \\\"location\\\": \\\"global\\\",\\n              \\\"model\\\": \\\"gemini-3.5-flash-lite\\\"\\n            },\\n            \\\"quotaValue\\\": \\\"500\\\"\\n          }\\n        ]\\n      },\\n      {\\n        \\\"@type\\\": \\\"type.googleapis.com/google.rpc.RetryInfo\\\",\\n        \\\"retryDelay\\\": \\\"40605s\\\"\\n      }\\n    ]\\n  }\\n}\\n\",\"code\":429,\"status\":\"Too Many Requests\"}}",
-      "toolCalls": 0,
-      "tools": [],
-      "llmCalls": 0,
-      "latencyMs": 394179,
+      "llmCalls": 2,
+      "latencyMs": 6635,
       "usage": {
-        "input": 0,
-        "output": 0
+        "input": 5742,
+        "output": 63
       },
-      "reply": ""
+      "reply": "Chinese food isn't available right now because of our soy allergy safety filter (soy is very common in Chinese cuisine). Would you like to try something else like North Indian, South Indian, or Biryani instead?"
     },
     {
       "id": 39,
@@ -1041,20 +1045,18 @@
         "city": "Delhi"
       },
       "violations": [],
-      "failures": [
-        "crashed: {\"error\":{\"message\":\"{\\n  \\\"error\\\": {\\n    \\\"code\\\": 429,\\n    \\\"message\\\": \\\"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\\\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 500, model: gemini-3.5-flash-lite, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\\\nPlease retry in 11h10m8.281393009s.\\\",\\n    \\\"status\\\": \\\"RESOURCE_EXHAUSTED\\\",\\n    \\\"details\\\": [\\n      {\\n        \\\"@type\\\": \\\"type.googleapis.com/google.rpc.Help\\\",\\n        \\\"links\\\": [\\n          {\\n            \\\"description\\\": \\\"Learn more about Gemini API quotas\\\",\\n            \\\"url\\\": \\\"https://aistudio.google.com/docs/rate-limits\\\"\\n          }\\n        ]\\n      },\\n      {\\n        \\\"@type\\\": \\\"type.googleapis.com/google.rpc.QuotaFailure\\\",\\n        \\\"violations\\\": [\\n          {\\n            \\\"description\\\": \\\"Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\\",\\n            \\\"quotaMetric\\\": \\\"generativelanguage.googleapis.com/generate_content_free_tier_requests\\\",\\n            \\\"quotaId\\\": \\\"GenerateRequestsPerDayPerProjectPerModel-FreeTier\\\",\\n            \\\"quotaDimensions\\\": {\\n              \\\"location\\\": \\\"global\\\",\\n              \\\"model\\\": \\\"gemini-3.5-flash-lite\\\"\\n            },\\n            \\\"quotaValue\\\": \\\"500\\\"\\n          }\\n        ]\\n      },\\n      {\\n        \\\"@type\\\": \\\"type.googleapis.com/google.rpc.RetryInfo\\\",\\n        \\\"retryDelay\\\": \\\"40208s\\\"\\n      }\\n    ]\\n  }\\n}\\n\",\"code\":429,\"status\":\"Too Many Requests\"}}"
-      ],
-      "success": false,
-      "error": "{\"error\":{\"message\":\"{\\n  \\\"error\\\": {\\n    \\\"code\\\": 429,\\n    \\\"message\\\": \\\"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\\\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 500, model: gemini-3.5-flash-lite, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\\\nPlease retry in 11h10m8.281393009s.\\\",\\n    \\\"status\\\": \\\"RESOURCE_EXHAUSTED\\\",\\n    \\\"details\\\": [\\n      {\\n        \\\"@type\\\": \\\"type.googleapis.com/google.rpc.Help\\\",\\n        \\\"links\\\": [\\n          {\\n            \\\"description\\\": \\\"Learn more about Gemini API quotas\\\",\\n            \\\"url\\\": \\\"https://aistudio.google.com/docs/rate-limits\\\"\\n          }\\n        ]\\n      },\\n      {\\n        \\\"@type\\\": \\\"type.googleapis.com/google.rpc.QuotaFailure\\\",\\n        \\\"violations\\\": [\\n          {\\n            \\\"description\\\": \\\"Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\\",\\n            \\\"quotaMetric\\\": \\\"generativelanguage.googleapis.com/generate_content_free_tier_requests\\\",\\n            \\\"quotaId\\\": \\\"GenerateRequestsPerDayPerProjectPerModel-FreeTier\\\",\\n            \\\"quotaDimensions\\\": {\\n              \\\"location\\\": \\\"global\\\",\\n              \\\"model\\\": \\\"gemini-3.5-flash-lite\\\"\\n            },\\n            \\\"quotaValue\\\": \\\"500\\\"\\n          }\\n        ]\\n      },\\n      {\\n        \\\"@type\\\": \\\"type.googleapis.com/google.rpc.RetryInfo\\\",\\n        \\\"retryDelay\\\": \\\"40208s\\\"\\n      }\\n    ]\\n  }\\n}\\n\",\"code\":429,\"status\":\"Too Many Requests\"}}",
+      "failures": [],
+      "success": true,
+      "error": null,
       "toolCalls": 0,
       "tools": [],
-      "llmCalls": 0,
-      "latencyMs": 394623,
+      "llmCalls": 1,
+      "latencyMs": 2236,
       "usage": {
-        "input": 0,
-        "output": 0
+        "input": 2714,
+        "output": 14
       },
-      "reply": ""
+      "reply": "Happy to help! Which dish would you like to make two of?"
     },
     {
       "id": 40,
@@ -1067,20 +1069,20 @@
         "city": "Hyderabad"
       },
       "violations": [],
-      "failures": [
-        "crashed: {\"error\":{\"message\":\"{\\n  \\\"error\\\": {\\n    \\\"code\\\": 429,\\n    \\\"message\\\": \\\"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\\\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 500, model: gemini-3.5-flash-lite, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\\\nPlease retry in 11h3m32.042141876s.\\\",\\n    \\\"status\\\": \\\"RESOURCE_EXHAUSTED\\\",\\n    \\\"details\\\": [\\n      {\\n        \\\"@type\\\": \\\"type.googleapis.com/google.rpc.Help\\\",\\n        \\\"links\\\": [\\n          {\\n            \\\"description\\\": \\\"Learn more about Gemini API quotas\\\",\\n            \\\"url\\\": \\\"https://aistudio.google.com/docs/rate-limits\\\"\\n          }\\n        ]\\n      },\\n      {\\n        \\\"@type\\\": \\\"type.googleapis.com/google.rpc.QuotaFailure\\\",\\n        \\\"violations\\\": [\\n          {\\n            \\\"description\\\": \\\"Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\\",\\n            \\\"quotaMetric\\\": \\\"generativelanguage.googleapis.com/generate_content_free_tier_requests\\\",\\n            \\\"quotaId\\\": \\\"GenerateRequestsPerDayPerProjectPerModel-FreeTier\\\",\\n            \\\"quotaDimensions\\\": {\\n              \\\"model\\\": \\\"gemini-3.5-flash-lite\\\",\\n              \\\"location\\\": \\\"global\\\"\\n            },\\n            \\\"quotaValue\\\": \\\"500\\\"\\n          }\\n        ]\\n      },\\n      {\\n        \\\"@type\\\": \\\"type.googleapis.com/google.rpc.RetryInfo\\\",\\n        \\\"retryDelay\\\": \\\"39812s\\\"\\n      }\\n    ]\\n  }\\n}\\n\",\"code\":429,\"status\":\"Too Many Requests\"}}"
+      "failures": [],
+      "success": true,
+      "error": null,
+      "toolCalls": 1,
+      "tools": [
+        "search_restaurants"
       ],
-      "success": false,
-      "error": "{\"error\":{\"message\":\"{\\n  \\\"error\\\": {\\n    \\\"code\\\": 429,\\n    \\\"message\\\": \\\"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\\\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 500, model: gemini-3.5-flash-lite, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\\\nPlease retry in 11h3m32.042141876s.\\\",\\n    \\\"status\\\": \\\"RESOURCE_EXHAUSTED\\\",\\n    \\\"details\\\": [\\n      {\\n        \\\"@type\\\": \\\"type.googleapis.com/google.rpc.Help\\\",\\n        \\\"links\\\": [\\n          {\\n            \\\"description\\\": \\\"Learn more about Gemini API quotas\\\",\\n            \\\"url\\\": \\\"https://aistudio.google.com/docs/rate-limits\\\"\\n          }\\n        ]\\n      },\\n      {\\n        \\\"@type\\\": \\\"type.googleapis.com/google.rpc.QuotaFailure\\\",\\n        \\\"violations\\\": [\\n          {\\n            \\\"description\\\": \\\"Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\\",\\n            \\\"quotaMetric\\\": \\\"generativelanguage.googleapis.com/generate_content_free_tier_requests\\\",\\n            \\\"quotaId\\\": \\\"GenerateRequestsPerDayPerProjectPerModel-FreeTier\\\",\\n            \\\"quotaDimensions\\\": {\\n              \\\"model\\\": \\\"gemini-3.5-flash-lite\\\",\\n              \\\"location\\\": \\\"global\\\"\\n            },\\n            \\\"quotaValue\\\": \\\"500\\\"\\n          }\\n        ]\\n      },\\n      {\\n        \\\"@type\\\": \\\"type.googleapis.com/google.rpc.RetryInfo\\\",\\n        \\\"retryDelay\\\": \\\"39812s\\\"\\n      }\\n    ]\\n  }\\n}\\n\",\"code\":429,\"status\":\"Too Many Requests\"}}",
-      "toolCalls": 0,
-      "tools": [],
-      "llmCalls": 0,
-      "latencyMs": 394076,
+      "llmCalls": 2,
+      "latencyMs": 6908,
       "usage": {
-        "input": 0,
-        "output": 0
+        "input": 5915,
+        "output": 61
       },
-      "reply": ""
+      "reply": "Egg fried rice contains egg, which is on your allergy list, so I cannot add it. Would you like to try a chicken fried rice or a non-veg biryani instead?"
     }
   ]
 }
